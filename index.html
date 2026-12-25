@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>José Gómez</title>
+<meta name="claude:search" content="Portfolio personal de José Gómez, ingeniero informático en Málaga. Al hacer scroll, una cámara recorre en 3D un tablero de ajedrez con piezas lacadas. Presenta tres proyectos, Jigsaw Chess, Steel Ball Run y Baética Football Hub, además de su experiencia y contacto.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="José Gómez, ingeniero informático en Málaga. Desarrollo full-stack e IA agéntica en Accenture.">
+<meta name="theme-color" content="#cfd3d5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%23111' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23d92b1a' d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#sobre-mi">Saltar al contenido</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<header>
+  <a href="#inicio">José Gómez</a>
+  <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="pin">
+    <h1 class="split">José Gómez</h1>
+    <p class="split late">Ingeniero informático en Málaga.<br>Full-stack e IA agéntica en Accenture.</p>
+  </div>
+</section>
+
+<section id="sobre-mi" class="about">
+  <div class="pin"><h2 class="read">Hago software de principio a fin: la base de datos, la API y la interfaz. En Accenture trabajo con IA agéntica y en mi tiempo libre hago proyectos como estos.</h2></div>
+</section>
+
+<div id="proyectos">
+<section id="jigsaw" class="project jigsaw" style="--steps:4">
+  <div class="pin">
+    <h2 class="title"><span>Jigsaw</span> <span>Chess</span></h2>
+    <div class="frame">
+      <video src="media/jugar.mp4" poster="media/jugar.jpg" muted loop playsinline preload="metadata" aria-label="Partida en un tablero con lava en el centro"></video>
+      <video src="media/dibujar.mp4" poster="media/dibujar.jpg" muted loop playsinline preload="none" aria-label="El editor de piezas mientras se dibuja una bomba"></video>
+      <video src="media/mover.mp4" poster="media/mover.jpg" muted loop playsinline preload="none" aria-label="Se pintan las casillas a las que puede moverse la bomba"></video>
+      <video src="media/poderes.mp4" poster="media/poderes.jpg" muted loop playsinline preload="none" aria-label="Editor de bloques con la regla que hace explotar la bomba"></video>
+    </div>
+    <div class="captions">
+      <p><b>Un ajedrez que se puede reinventar.</b> Las piezas, los tableros y las reglas los crea quien juega. Gratis y en el navegador, solo o contra un amigo.</p>
+      <p><b>Dibujas la pieza.</b> Un lienzo de 24×24 píxeles, desde cero o a partir de una pieza clásica.</p>
+      <p><b>Pintas cómo se mueve.</b> Marcas las casillas a las que salta y las direcciones en las que se desliza.</p>
+      <p><b>Le das poderes.</b> Las reglas se montan con bloques. Esta bomba elimina a los rivales que la rodean cuando captura.</p>
+      <a class="btn" href="https://jigsaw-chess.vector-chess.workers.dev/">Jugar</a>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
+<section id="steel-ball-run" class="project sbr">
+  <div class="pin">
+    <div class="frame"><video src="media/sbr.mp4" poster="media/sbr.jpg" muted loop playsinline preload="metadata" aria-label="Carrera a caballo por el desierto, la nieve, la pradera y Nueva York"></video></div>
+    <h2 class="title"><span>Steel</span> <span>Ball</span> <span>Run</span></h2>
+    <div class="captions">
+      <p><b>Lo hice para jugar con mis amigos.</b> Carreras de caballos en 3D que cruzan Estados Unidos en siete etapas, con once jinetes para elegir. Es un fan game sin ánimo de lucro, hecho con Three.js.</p>
+      <a class="btn" href="https://bandich27.github.io/sbr-game/">Jugar</a>
+    </div>
+  </div>
+</section>
+
+<section id="baetica" class="project baetica">
+  <div class="pin">
+    <div class="wall" aria-hidden="true">
+      <img src="media/baetica-jugadores.webp" alt=""><img src="media/baetica-ficha.webp" alt=""><img src="media/baetica-comparador.webp" alt="">
+    </div>
+    <div class="side">
+      <h2 class="title"><span>Baética</span> <span>Football</span> <span>Hub</span></h2>
+      <p><b>Una plataforma de scouting de fútbol.</b> Fichas de jugadores, informes que guardan cada versión y un comparador para poner a varios frente a frente.</p>
+      <p>Next.js, FastAPI y PostgreSQL. Las capturas usan jugadores ficticios.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="experiencia" class="work">
+  <h2 class="split">Experiencia</h2>
+  <ol>
+    <li><p class="when">2026 – hoy</p><h3>AI/ML Computational Science Analyst</h3><p class="where">Accenture</p><p>Desarrollo full-stack e IA agéntica.</p></li>
+    <li><p class="when">2026</p><h3>Data &amp; AI Intern</h3><p class="where">Accenture</p><p>Prácticas de datos e inteligencia artificial.</p></li>
+    <li><p class="when">2024 – 2026</p><h3>Coordinador</h3><p class="where">Die Ligen España</p><p>Reparto de trabajo, plazos y control de calidad de un equipo de más de 40 analistas.</p></li>
+    <li><p class="when">2022 – 2024</p><h3>Analista táctico de fútbol</h3><p class="where">Die Ligen España</p><p>Cortes de jugadas, posesión y estadísticas para clubes.</p></li>
+  </ol>
+</section>
+
+<section id="certificado" class="cert">
+  <div class="pin">
+    <img class="still" src="media/certificado.webp" alt="" width="400" height="400" loading="lazy">
+    <div class="text">
+      <h2 class="title"><span><i>Claude</i></span> <span><i>Certified</i></span> <span><i>Architect</i></span></h2>
+      <div class="more"><p><b>Nivel Professional.</b> Certificación oficial de Anthropic, 2026.</p><a class="btn" href="https://www.credly.com/badges/5686553b-5f26-466d-a598-ba2d1595308b">Ver credencial</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="study"><h2>Ingeniería Informática</h2><p>Grado en la Universidad de Málaga, 2022 – 2026</p></div>
+  <div class="tech">
+    <h2>Tecnologías</h2>
+    <ul><li>Python</li><li>TypeScript</li><li>Java</li><li>C++</li></ul>
+    <ul><li>FastAPI</li><li>React</li><li>Angular</li><li>PostgreSQL</li></ul>
+    <ul><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>Playwright</li><li>pytest</li></ul>
+    <ul><li>PyTorch</li><li>RAG</li><li>MCP</li></ul>
+  </div>
+  <p class="langs">Español nativo, inglés B2</p>
+</section>
+
+<section id="contacto" class="contact">
+  <h2 class="split">Hablemos</h2>
+  <p class="mail"><a href="mailto:josegomz2004@gmail.com">josegomz2004@gmail.com</a></p>
+  <p class="links"><button id="copy" type="button">Copiar correo</button><a href="https://www.linkedin.com/in/jose-g%C3%B3mez-a011293ba/">LinkedIn</a><a href="https://github.com/BanDich27">GitHub</a></p>
+</section>
+</main>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.bundle.js"></script>
+<script src="badge.js"></script>
+<script src="world.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
