@@ -32,6 +32,7 @@ function tourPath() {
     clip(0, .05, .8, 5.5), clip(1, .16, .8, 4.2), clip(2, .16, .8, 4.2), clip(3, .16, .9, 5),
     part(sbr, .5, .6, 1.6), part(sbr, .82, .98, 6),
     part(bae, .2, .6, 7),
+    at('.work', -.12, .01, 2.4),
     ...jobs.map(el => { const y = boxAt(el) - .16 * H; return [y - .07 * H, y + .07 * H, 2.4]; }),
     part(cert, .3, .4, 1.8), part(cert, .82, .97, 3.6),
     [boxAt($('.study')) - .5 * H, boxAt($('.tech')) + .3 * H, 8], // studies and tech read as one glide
@@ -84,7 +85,7 @@ const stops = [
   stop('#steel-ball-run', -.1, { pos: [5.6, 1.5, 5.4], look: [0, .7, -3], fov: 32, focus: 8, swell: .2, mood: 'dusk' }),
   stop('#steel-ball-run', 2, { pos: [5, 1.3, 4], look: [0, .7, -3], fov: 32, focus: 8, swell: .2, mood: 'pitch' }),
   stop('#baetica', 3.2, { pos: [-3, 1.6, -33], look: [0, 1.4, -42], fov: 32, focus: 8, swell: .1 }),
-  stop('.work', 0, { pos: [1.6, 1.15, -31.8], look: [2.4, 1.55, -42], fov: 32, focus: 8.4, swell: .1 }),
+  stop('.work', 0, { pos: [1.6, 1.15, -31.8], look: [2.4, 2.45, -42], fov: 32, focus: 8.4, swell: .1, mobile: { pos: [1.6, 1.15, -31.8], look: [2.4, 1.55, -42], focus: 8.4 } }),
   ...jobs.map((el, i) => ({ el, at: -.16, swell: .06, mood: 'haze', fov: 26, pos: [jobX[i] + 1.9, 1.05, -34.9], look: [jobX[i] + 1.15, .8, -40], focus: 5.2, mobile: { pos: [jobX[i] + .2, 1.5, -30.4], look: [jobX[i], 1.75, -40], focus: 9.7 } })),
   stop('.cert', -.5, { pos: [22, 1.2, -34.6], look: [22.6, 1.1, -44], focus: 7 }),
   stop('.cert', .1, { pos: [23.4, 2.5, -37.2], look: [27, .3, -46], fov: 34, focus: 9.2, swell: .1, mood: 'night', mobile: { pos: [25, 3, -35.4], look: [27, .5, -46], focus: 11 } }),
@@ -115,6 +116,13 @@ const cert = $('.cert'), ct = $$('.title i', cert), cm = $('.more', cert), rows 
 const near = el => { const t = top(el); return t + boxes.get(el).h > -H * .2 && t < H * 1.2; };
 const run = (v, on) => { if (still) return; if (on && v.paused) v.play().catch(() => {}); else if (!on && !v.paused) v.pause(); };
 if (still) $$('video').forEach(v => { v.controls = true; });
+// Each project's media loads a couple of screens before it is reached
+const ahead = new IntersectionObserver(l => l.forEach(e => {
+  if (!e.isIntersecting) return;
+  ahead.unobserve(e.target);
+  $$('video', e.target).forEach(v => { v.preload = 'auto'; }); $$('img', e.target).forEach(i => { i.loading = 'eager'; });
+}), { rootMargin: '250% 0px' });
+[jig, sbr, bae].forEach(el => ahead.observe(el));
 
 function projects() {
   if (near(jig)) {
@@ -189,7 +197,7 @@ function loop(now) {
   const y = Y = scrollY, moved = y !== lastY; lastY = y;
   if (moved) {
   const rp = span(-top(about), -H * .35, H * .85);
-  if (!still) words.forEach((w, i) => { w.style.opacity = mix(.13, 1, span(rp * (words.length + 6), i, i + 6)).toFixed(3); });
+  if (!still && near(about)) words.forEach((w, i) => { w.style.opacity = mix(.13, 1, span(rp * (words.length + 6), i, i + 6)).toFixed(3); });
   projects();
   const tech = $('.tech'); root.classList.toggle('over', top(tech) < 70 && top(tech) + boxes.get(tech).h > 0);
   root.classList.toggle('lit', (top(jig) < H * .55 && top($('.work')) > 40 && !(through(bae) > .97)) || top(cert) < H * .2);

@@ -173,7 +173,7 @@ window.createWorld = (canvas, { still }) => {
         else was = 0;
       }
     }
-    if (LITE) renderer.shadowMap.needsUpdate = !(frames & 1) || frames < 5;
+    if (!(renderer.shadowMap.autoUpdate = !LITE && !level)) renderer.shadowMap.needsUpdate = !(frames & 1) || frames < 5; // slower machines: shadows every other frame
     const t = s.t, A = s.a, B = s.b, m = MOODS[A.mood], n = MOODS[B.mood], mt = clamp((t - .25) / .5);
     color(scene.fog.color, m.fog, n.fog, mt); scene.background.copy(scene.fog.color);
     scene.fog.near = mix(m.near, n.near, mt) + (narrow ? 3 : 0); scene.fog.far = mix(m.far, n.far, mt) + (narrow ? 4 : 0);
