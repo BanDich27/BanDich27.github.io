@@ -13,6 +13,23 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   if (lenis && to) { e.preventDefault(); lenis.scrollTo(to, { duration: 2.2 }); }
 }));
 
+/* Tour: scrolls the page by itself until the end or until the visitor takes over */
+let tour = null;
+const endTour = () => { tour = null; };
+$('#tour').addEventListener('click', e => { if (!lenis) return; e.currentTarget.blur(); tour = { y: scrollY, v: 0 }; });
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, endTour, { passive: true, capture: true }));
+$('#up').addEventListener('click', () => {
+  if (lenis) lenis.scrollTo(0, { duration: 1.1, easing: t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 });
+  else scrollTo(0, 0);
+});
+function stepTour(dt) {
+  const end = root.scrollHeight - innerHeight, slow = top(jig) < 0 && through(jig) < 1; // Jigsaw has the most to read
+  tour.v = mix(tour.v, H * (slow ? .24 : .38), 1 - Math.exp(-dt * 2));
+  tour.y = Math.min(end, tour.y + tour.v * dt);
+  lenis.scrollTo(tour.y, { immediate: true });
+  if (tour.y >= end) endTour();
+}
+
 /* Split type into masked words or letters */
 $$('.split').forEach(el => {
   const byLetter = /^H[12]$/.test(el.tagName); let i = 0;
@@ -146,6 +163,7 @@ function hidden() { // nothing of the world shows behind a full-screen project
 let last = performance.now(), ready = false;
 function loop(now) {
   const gap = (now - last) / 1000, dt = Math.min(.05, gap); last = now;
+  if (tour) stepTour(dt);
   if (lenis) lenis.raf(now);
   const y = Y = scrollY, moved = y !== lastY; lastY = y;
   if (moved) {

@@ -28,7 +28,10 @@ header a:hover{text-decoration:underline;text-underline-offset:.35em;text-decora
 
 .hero{height:165vh}
 .hero h1{position:absolute;left:calc(var(--pad) - .055em);bottom:calc(.14em + var(--bar));font-size:18.1vw;line-height:.86;font-weight:500;letter-spacing:-.068em;white-space:nowrap}
-.hero p{position:absolute;left:var(--pad);top:max(16vh,110px);font-size:clamp(20px,1.75vw,34px);line-height:1.22;letter-spacing:-.025em}
+.hero .intro{position:absolute;left:var(--pad);top:max(16vh,110px)}
+.hero .btn{margin-top:26px;background:var(--ink);color:var(--paper)}.hero .btn:hover{background:var(--red)}
+html:not(.js) :is(#tour,#up){display:none}
+.hero p{font-size:clamp(20px,1.75vw,34px);line-height:1.22;letter-spacing:-.025em}
 
 .about{height:230vh}
 .about .pin{padding:15vh var(--pad) 0}
@@ -103,6 +106,7 @@ header a:hover{text-decoration:underline;text-underline-offset:.35em;text-decora
 .contact .mail{font-size:clamp(21px,2.6vw,52px);letter-spacing:-.04em;margin:.9em 0 1.1em}
 .contact .mail a{text-decoration-thickness:1px;text-underline-offset:.18em}
 .links{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:.3em;text-decoration-thickness:1px}
+#up{margin-left:auto;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 1em/1 Geist,Arial,sans-serif;letter-spacing:inherit;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;cursor:pointer}
 
 /* Type that rises out of its own line */
 .split .l{display:inline-block;overflow:clip;overflow-clip-margin:0;vertical-align:bottom;padding:.16em .07em .2em;margin:-.16em -.07em -.2em}
@@ -113,7 +117,7 @@ header a:hover{text-decoration:underline;text-underline-offset:.35em;text-decora
 @media (max-width:600px),(max-aspect-ratio:9/10){
   header nav a:nth-child(2){display:none}
   .hero h1{font-size:31vw;white-space:normal;line-height:.82;bottom:calc(.16em + var(--bar))}
-  .hero p{top:92px}
+  .hero .intro{top:92px}
   .about .pin{padding-top:100px}
   .jigsaw .title{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;font-size:25vw}
   .jigsaw .frame{--w:min(calc(100vw - 2*var(--pad)),calc(100svh - 330px));top:84px;aspect-ratio:1}
@@ -140,5 +144,5 @@ header a:hover{text-decoration:underline;text-underline-offset:.35em;text-decora
   .work li{padding:20vh 0}
 }
 @media(prefers-reduced-motion:reduce){
-  .split .l>i{transform:none;transition:none}.read span{opacity:1}.tech ul{flex-wrap:wrap;width:auto;gap:0 .34em}#veil{display:none!important}
+  .split .l>i{transform:none;transition:none}.read span{opacity:1}.tech ul{flex-wrap:wrap;width:auto;gap:0 .34em}#veil,#tour{display:none!important}
 }
