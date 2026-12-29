@@ -16,18 +16,39 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 /* Tour: scrolls the page by itself until the end or until the visitor takes over */
 let tour = null;
 const endTour = () => { tour = null; };
-$('#tour').addEventListener('click', e => { if (!lenis) return; e.currentTarget.blur(); tour = { y: scrollY, v: 0 }; });
+$('#tour').addEventListener('click', e => { if (!lenis) return; e.currentTarget.blur(); tour = { t: 0, path: tourPath() }; });
 ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, endTour, { passive: true, capture: true }));
 $('#up').addEventListener('click', () => {
   if (lenis) lenis.scrollTo(0, { duration: 1.1, easing: t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 });
   else scrollTo(0, 0);
 });
+/* Slow drifts where there is something to read or watch, sprints in between. Each drift: from px, to px, seconds */
+function tourPath() {
+  const at = (sel, a, b, secs) => { const y = boxAt($(sel)); return [y + a * H, y + b * H, secs]; };
+  const part = (el, a, b, secs) => { const { top, h } = boxes.get(el); return [top + a * (h - H), top + b * (h - H), secs]; };
+  const clip = (i, a, b, secs) => part(jig, .22 + .1875 * (i + a), .22 + .1875 * (i + b), secs);
+  const drifts = [
+    at('#sobre-mi', -.05, .95, 7),
+    clip(0, .05, .8, 5.5), clip(1, .16, .8, 4.2), clip(2, .16, .8, 4.2), clip(3, .16, .9, 5),
+    part(sbr, .5, .6, 1.6), part(sbr, .82, .98, 6),
+    part(bae, .2, .6, 7),
+    ...jobs.map(el => { const y = boxAt(el) - .16 * H; return [y - .07 * H, y + .07 * H, 2.4]; }),
+    part(cert, .3, .4, 1.8), part(cert, .82, .97, 3.6),
+    at('.study', -.45, -.3, 1.8), at('.tech', -.6, .05, 5),
+  ];
+  const path = []; let y = scrollY, v = 0;
+  const go = (to, v1, secs) => { path.push({ y, to, v, v1, secs }); y = to; v = v1; };
+  const sprint = (to, v1) => go(to, v1, .65 + .5 * (to - y) / H);
+  for (const [from, to, secs] of drifts) if (from > y) { const pace = (to - from) / secs; sprint(from, pace); go(to, pace, secs); }
+  sprint(root.scrollHeight - innerHeight, 0);
+  return path;
+}
 function stepTour(dt) {
-  const end = root.scrollHeight - innerHeight, slow = top(jig) < 0 && through(jig) < 1; // Jigsaw has the most to read
-  tour.v = mix(tour.v, H * (slow ? .24 : .38), 1 - Math.exp(-dt * 2));
-  tour.y = Math.min(end, tour.y + tour.v * dt);
-  lenis.scrollTo(tour.y, { immediate: true });
-  if (tour.y >= end) endTour();
+  tour.t += dt;
+  while (tour.path.length > 1 && tour.t > tour.path[0].secs) tour.t -= tour.path.shift().secs;
+  const { y, to, v, v1, secs } = tour.path[0], t = clamp(tour.t / secs), u = 1 - t; // cubic with matching speeds at both ends
+  lenis.scrollTo(y * u * u * (1 + 2 * t) + to * t * t * (3 - 2 * t) + secs * t * u * (v * u - v1 * t), { immediate: true });
+  if (t === 1) endTour();
 }
 
 /* Split type into masked words or letters */
@@ -149,7 +170,7 @@ const world = createWorld($('#world'), { still });
 if (!world) root.classList.add('flat');
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.nx = e.clientX / W - .5; mouse.ny = e.clientY / H - .5; mouse.on = true; } }, { passive: true });
 root.addEventListener('pointerleave', () => { mouse.on = false; });
-addEventListener('resize', () => { if (innerWidth === W && $('.pin').offsetHeight === H) return; measure(); world && world.resize(); }); // the browser bar coming and going is not a resize
+addEventListener('resize', () => { if (innerWidth === W && $('.pin').offsetHeight === H) return; endTour(); measure(); world && world.resize(); }); // the browser bar coming and going is not a resize
 new ResizeObserver(measure).observe(document.body);
 measure();
 
