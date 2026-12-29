@@ -34,7 +34,7 @@ function tourPath() {
     part(bae, .2, .6, 7),
     ...jobs.map(el => { const y = boxAt(el) - .16 * H; return [y - .07 * H, y + .07 * H, 2.4]; }),
     part(cert, .3, .4, 1.8), part(cert, .82, .97, 3.6),
-    at('.study', -.45, -.3, 1.8), at('.tech', -.6, .05, 5),
+    [boxAt($('.study')) - .5 * H, boxAt($('.tech')) + .3 * H, 8], // studies and tech read as one glide
   ];
   const path = []; let y = scrollY, v = 0;
   const go = (to, v1, secs) => { path.push({ y, to, v, v1, secs }); y = to; v = v1; };
